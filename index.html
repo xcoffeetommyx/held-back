@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // viewport-fit=cover lets the cover art run under an iPhone's notch and home bar. Some
+      // Android browsers report no safe area with it on, so it is only set for Apple.
+      (function () {
+        var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (!apple) return;
+        var meta = document.querySelector('meta[name="viewport"]');
+        meta.setAttribute('content', meta.getAttribute('content') + ', viewport-fit=cover');
+      })();
+    </script>
+    <meta name="description" content="Two adults, 25 fifth-grade questions each. One of you is getting held back." />
+    <meta name="theme-color" content="#121212" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Held Back" />
+    <meta property="og:description" content="Two adults, 25 fifth-grade questions each. One of you is getting held back." />
+    <meta property="og:image" content="https://xcoffeetommyx.github.io/held-back/link.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <!-- Solid black, not black-translucent: with that one, some iPhones leave a dead strip at the bottom (WebKit bug 313800). -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Held Back" />
+    <link rel="icon" href="/held-back/icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/held-back/icons/apple-touch-icon.png" />
+    <title>Held Back</title>
+    <script>
+      // An update can switch over while an older page is still loading, leaving that page asking
+      // for files that are gone (a blank screen). Load the page again once.
+      addEventListener(
+        'error',
+        function (e) {
+          var t = e.target;
+          if (!t || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK')) return;
+          if (sessionStorage.getItem('hb-file-retry')) return;
+          sessionStorage.setItem('hb-file-retry', '1');
+          location.reload();
+        },
+        true,
+      );
+    </script>
+    <script type="module" crossorigin src="/held-back/assets/index-D4A7sep4.js"></script>
+    <link rel="stylesheet" crossorigin href="/held-back/assets/index-DRvp_1oY.css">
+  <link rel="manifest" href="/held-back/manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
